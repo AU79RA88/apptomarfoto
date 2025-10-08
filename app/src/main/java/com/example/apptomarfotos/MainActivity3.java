@@ -17,7 +17,7 @@ public class MainActivity3 extends AppCompatActivity {
 
     private ImageView imgView;
     private static final String IMG_URL = "https://i.imgur.com/oIWtXR3.jpeg";
-    private float rotationAngle = 0f; // Ángulo de rotación de la imagen
+    private float rotationAngle = 0f;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,7 +29,7 @@ public class MainActivity3 extends AppCompatActivity {
         Button btnRotar = findViewById(R.id.btnRotar);
         Button btnVolver = findViewById(R.id.btnBackMain);
 
-        // Descargar imagen en segundo plano
+
         btnDescargar.setOnClickListener(v -> new Thread(() -> {
             final Bitmap bitmap = descargarImagen(IMG_URL);
             if (bitmap != null) {
@@ -37,21 +37,21 @@ public class MainActivity3 extends AppCompatActivity {
             }
         }).start());
 
-        // Rotar la imagen 90 grados al presionar
+
         btnRotar.setOnClickListener(v -> {
             rotationAngle += 90f;
             if (rotationAngle >= 360f) rotationAngle = 0f;
             imgView.setRotation(rotationAngle);
         });
 
-        // Volver al inicio
+
         btnVolver.setOnClickListener(v -> {
             Intent intent = new Intent(this, MainActivity.class);
             startActivity(intent);
         });
     }
 
-    // Método para descargar la imagen desde URL
+
     private Bitmap descargarImagen(String urlStr) {
         Bitmap bitmap = null;
         HttpURLConnection connection = null;
